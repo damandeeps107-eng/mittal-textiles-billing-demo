@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mittal Textiles — GST Billing Software (Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #0f3d2e;
+      --emerald-dark: #09261d;
+      --emerald-soft: #175741;
+      --gold: #c99c3e;
+      --gold-light: #e7c878;
+      --gold-bg: #fcf7e8;
+      --bg: #f3f5f3;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #dbe2dc;
+      --blue-bg: #eff6ff;
+      --blue-bd: #93c5fd;
+      --purple-bg: #f5f3ff;
+      --purple-bd: #c4b5fd;
+      --green-bg: #ecfdf5;
+      --green-bd: #6ee7b7;
+      --teal-bg: #f0fdfa;
+      --teal-bd: #5eead4;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.4;
+    }
+
+    /* Demo strip */
+    .demo-bar {
+      background: var(--emerald-dark);
+      color: #fff;
+      font-size: 12px;
+      padding: 8px 18px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .demo-bar strong { color: var(--gold-light); }
+
+    /* Header */
+    header {
+      background: var(--emerald);
+      color: #fff;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 20px rgba(9, 38, 29, 0.18);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--emerald-dark);
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+    .brand-mark strong { font-family: 'Playfair Display', serif; font-size: 14px; line-height: 1; }
+    .brand-mark span { font-size: 6px; letter-spacing: 1.3px; color: #fff; margin-top: 2px; }
+    .brand h1 { font-size: 17px; font-weight: 800; line-height: 1.15; }
+    .brand p { font-size: 11.5px; color: #d1fae5; margin-top: 2px; }
+
+    .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tab-group {
+      display: inline-flex;
+      background: rgba(255,255,255,0.12);
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #ecfdf5;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active { background: #fff; color: var(--emerald); }
+
+    .lang-btn {
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.18); }
+
+    /* Main Container */
+    main { max-width: 1120px; margin: 20px auto 48px; padding: 0 16px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--emerald);
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-head h2 { font-size: 15.5px; font-weight: 800; color: var(--emerald); }
+    .card-head p { font-size: 12px; color: var(--muted); }
+
+    /* Option Rows (Color-coded so super easy to tap) */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .opt-box {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+    }
+    .opt-box.blue { background: var(--blue-bg); border-color: var(--blue-bd); }
+    .opt-box.purple { background: var(--purple-bg); border-color: var(--purple-bd); }
+    .opt-box.green { background: var(--green-bg); border-color: var(--green-bd); }
+    .opt-box.teal { background: var(--teal-bg); border-color: var(--teal-bd); }
+    .opt-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .chip-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .chip {
+      border: 1.5px solid rgba(15, 23, 42, 0.16);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.14s;
+    }
+    .chip.active {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+      box-shadow: 0 4px 10px rgba(15, 61, 46, 0.25);
+    }
+
+    /* Form Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 156, 62, 0.16);
+    }
+
+    /* Fabric quick-tap buttons */
+    .fabric-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--gold-bg);
+      border: 1.5px solid #ecd49a;
+      border-radius: 12px;
+    }
+    .fab-chip {
+      background: #fff;
+      color: var(--emerald);
+      border: 1.5px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.14s;
+    }
+    .fab-chip:hover { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border: 1.5px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    thead th {
+      background: #f1f5f2;
+      color: var(--emerald);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--line);
+    }
+    tbody td { padding: 8px 6px; border-bottom: 1px solid #edf2ee; vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    td input, td select, td textarea {
+      width: 100%;
+      padding: 8px 9px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: inherit;
+      background: #fff;
+    }
+    td textarea { resize: none; min-height: 36px; line-height: 1.3; }
+    .del-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .qty-badge { font-weight: 800; color: var(--emerald); font-size: 13.5px; padding-top: 9px; text-align: center; }
+    .total-cell { font-weight: 800; color: var(--ink); font-size: 14px; padding-top: 9px; text-align: right; white-space: nowrap; }
+
+    /* Summary & Totals */
+    .summary-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .words-box {
+      margin-top: 12px;
+      background: #f8faf8;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .totals-box {
+      background: #f8faf8;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .tot-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 5px 0;
+      color: var(--muted);
+    }
+    .tot-row.grand {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 2px solid var(--emerald);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    .action-row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: 0.14s;
+    }
+    .btn-primary { background: var(--emerald); color: #fff; box-shadow: 0 6px 16px rgba(15,61,46,0.22); }
+    .btn-primary:hover { background: var(--emerald-soft); }
+    .btn-gold { background: var(--gold); color: #0f172a; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+
+    /* Saved bills table */
+    .saved-list { display: flex; flex-direction: column; gap: 10px; }
+    .saved-row {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+    .saved-row strong { color: var(--emerald); font-size: 14.5px; }
+    .saved-row small { color: var(--muted); font-size: 12.5px; display: block; margin-top: 2px; }
+
+    /* Modal Invoice Preview */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 120;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .modal.show { display: flex; }
+    .modal-inner {
+      background: #fff;
+      width: 100%;
+      max-width: 800px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      margin: auto;
+    }
+    .modal-bar {
+      background: var(--emerald);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .inv-sheet { padding: 26px; color: #0f172a; background: #fff; }
+    .inv-box { border: 1.5px solid #0f3d2e; }
+    .inv-top {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      border-bottom: 1.5px solid #0f3d2e;
+    }
+    .inv-seller { padding: 14px; border-right: 1.5px solid #0f3d2e; }
+    .inv-seller h2 { font-family: 'Playfair Display', serif; color: #0f3d2e; font-size: 22px; }
+    .inv-seller p { font-size: 12px; color: #334155; margin-top: 3px; line-height: 1.45; }
+    .inv-meta { padding: 12px; font-size: 12px; line-height: 1.7; }
+    .inv-buyer { padding: 12px 14px; border-bottom: 1.5px solid #0f3d2e; font-size: 12.5px; }
+    .inv-table { width: 100%; border-collapse: collapse; min-width: 0; font-size: 12px; }
+    .inv-table th, .inv-table td { border: 1px solid #cbd5e1; padding: 7px 8px; }
+    .inv-table th { background: #eef5f1; color: #0f3d2e; font-weight: 800; }
+    .inv-foot { display: grid; grid-template-columns: 1.2fr 0.8fr; border-top: 1.5px solid #0f3d2e; }
+    .inv-words { padding: 12px 14px; border-right: 1.5px solid #0f3d2e; font-size: 12px; }
+    .inv-tots { padding: 12px 14px; font-size: 12.5px; }
+    .inv-tots div { display: flex; justify-content: space-between; padding: 2px 0; }
+    .inv-tots .gt { font-weight: 800; font-size: 15px; color: #0f3d2e; border-top: 1.5px solid #0f3d2e; margin-top: 6px; padding-top: 6px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--emerald-dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 820px) {
+      .opt-grid, .form-grid, .summary-layout, .inv-top, .inv-foot { grid-template-columns: 1fr; }
+      .inv-seller, .inv-words { border-right: none; border-bottom: 1.5px solid #0f3d2e; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
+      #invoicePrintArea { position: fixed; inset: 0; padding: 0; width: 100%; }
+      .modal-bar, .demo-bar, header, .toast { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-bar">
+    <strong>DEMO PREVIEW</strong> — Prepared for <strong>Mittal Textiles (Ram Bazar, Chandni Chowk)</strong> · Try creating a bill, preview PDF & share on WhatsApp!
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark">
+        <strong>MT</strong>
+        <span>STUDIO</span>
+      </div>
+      <div>
+        <h1>Mittal Textiles</h1>
+        <p>GST Billing Software · Demo Preview</p>
+      </div>
+    </div>
+
+    <div class="head-actions">
+      <div class="tab-group">
+        <button id="tabNew" class="tab-btn active" onclick="switchTab('new')" data-i18n="tab_new">＋ New Bill</button>
+        <button id="tabSaved" class="tab-btn" onclick="switchTab('saved')"><span data-i18n="tab_saved">Saved Bills</span> (<span id="savedCount">0</span>)</button>
+      </div>
+      <button id="langToggle" class="lang-btn" onclick="toggleLang()">हिंदी</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ NEW BILL VIEW ============ -->
+    <section id="view-new" class="view active">
+
+      <!-- Step 1 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-badge">1</div>
+          <div>
+            <h2 data-i18n="s1_t">Bill Type & Payment</h2>
+            <p data-i18n="s1_d">Just tap — no typing needed</p>
+          </div>
+        </div>
+
+        <div class="opt-grid">
+          <div class="opt-box blue">
+            <span class="opt-label" data-i18n="lbl_party">Party Type</span>
+            <div class="chip-row" id="partyTypeRow">
+              <button type="button" class="chip active" data-val="Cash Sale" onclick="setOpt('partyType', this)">Cash Sale</button>
+              <button type="button" class="chip" data-val="Credit Party" onclick="setOpt('partyType', this)">Credit Party</button>
+            </div>
+          </div>
+
+          <div class="opt-box purple">
+            <span class="opt-label" data-i18n="lbl_pay">Payment Mode</span>
+            <div class="chip-row" id="payModeRow">
+              <button type="button" class="chip active" data-val="Cash" onclick="setOpt('payMode', this)">Cash</button>
+              <button type="button" class="chip" data-val="UPI / Online" onclick="setOpt('payMode', this)">UPI / Online</button>
+              <button type="button" class="chip" data-val="Credit" onclick="setOpt('payMode', this)">Credit</button>
+              <button type="button" class="chip" data-val="Split" onclick="setOpt('payMode', this)">Split</button>
+            </div>
+          </div>
+
+          <div class="opt-box green">
+            <span class="opt-label" data-i18n="lbl_gst">GST Option</span>
+            <div class="chip-row" id="gstModeRow">
+              <button type="button" class="chip active" data-val="EXCLUDE" onclick="setOpt('gstMode', this)">GST Exclude</button>
+              <button type="button" class="chip" data-val="INCLUDE" onclick="setOpt('gstMode', this)">GST Include</button>
+            </div>
+          </div>
+
+          <div class="opt-box teal">
+            <span class="opt-label" data-i18n="lbl_sale">Sale Type</span>
+            <div class="chip-row" id="saleTypeRow">
+              <button type="button" class="chip active" data-val="LOCAL" onclick="setOpt('saleType', this)">Sales Local (CGST/SGST)</button>
+              <button type="button" class="chip" data-val="INTER" onclick="setOpt('saleType', this)">Sales Interstate (IGST)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-badge">2</div>
+          <div>
+            <h2 data-i18n="s2_t">Customer & Bill Details</h2>
+            <p data-i18n="s2_d">Type city (e.g. Noida) — state code updates automatically</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="lbl_cname">Customer / Party Name *</label>
+            <input id="cName" type="text" placeholder="Enter customer name" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_phone">Phone / WhatsApp</label>
+            <input id="cPhone" type="tel" placeholder="10-digit mobile" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_billno">Bill / Ref. No.</label>
+            <input id="billNo" type="text" readonly style="background:#f8faf8;" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_pos">State / Place of Supply</label>
+            <input id="pos" type="text" value="07 - Delhi" onchange="autoDetectState()" onblur="autoDetectState()" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_date">Invoice Date</label>
+            <input id="billDate" type="date" />
+          </div>
+          <div class="field" id="splitCashWrap" style="display:none;">
+            <label>Cash Paid (₹) — Rest Online</label>
+            <input id="splitCash" type="number" oninput="recalc()" placeholder="e.g. 2000" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-badge">3</div>
+          <div>
+            <h2 data-i18n="s3_t">Select Fabric & Enter Metre Details</h2>
+            <p data-i18n="s3_d">Example: type <strong>20+20+20</strong> → Qty becomes <strong>60 Mtr</strong>, Pkgs becomes <strong>3</strong> automatically!</p>
+          </div>
+        </div>
+
+        <div class="fabric-btns" id="quickFabrics"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42px;">#</th>
+                <th style="width:68px;">Pkgs</th>
+                <th style="min-width:165px;">Description *</th>
+                <th style="min-width:165px;">Metre Details</th>
+                <th style="width:68px;text-align:center;">Qty</th>
+                <th style="width:74px;">Unit</th>
+                <th style="width:105px;">Rate (₹)</th>
+                <th style="width:110px;text-align:right;">Total (₹)</th>
+                <th style="width:42px;"></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="addRow()">＋ Add Blank Row</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="step-badge">4</div>
+          <div>
+            <h2 data-i18n="s4_t">Review Total & Preview Bill</h2>
+            <p data-i18n="s4_d">Save bill, view GST Tax Invoice PDF, or share straight on WhatsApp</p>
+          </div>
+        </div>
+
+        <div class="summary-layout">
+          <div>
+            <div class="field">
+              <label data-i18n="lbl_note">Note on Invoice (Optional)</label>
+              <textarea id="billNote" rows="2" placeholder="Optional remark printed on bill..."></textarea>
+            </div>
+            <div id="amountWords" class="words-box">Rupees Zero Only</div>
+          </div>
+
+          <div class="totals-box">
+            <div class="tot-row"><span>Taxable Amount</span><span id="tTaxable">₹ 0.00</span></div>
+            <div class="tot-row" id="cgstRow"><span>CGST (2.5%)</span><span id="tCgst">₹ 0.00</span></div>
+            <div class="tot-row" id="sgstRow"><span>SGST (2.5%)</span><span id="tSgst">₹ 0.00</span></div>
+            <div class="tot-row" id="igstRow" style="display:none;"><span>IGST (5%)</span><span id="tIgst">₹ 0.00</span></div>
+            <div class="tot-row"><span>Round Off</span><span id="tRound">₹ 0.00</span></div>
+            <div class="tot-row grand"><span>Grand Total</span><span id="tGrand">₹ 0.00</span></div>
+            <div class="tot-row" id="splitSummary" style="display:none;color:var(--emerald);font-weight:800;margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-ghost" onclick="clearBill()" data-i18n="btn_clear">Clear</button>
+          <button type="button" class="btn btn-gold" onclick="previewCurrent()">👁 <span data-i18n="btn_view">View Bill</span></button>
+          <button type="button" class="btn btn-primary" onclick="saveAndPreview()">✅ <span data-i18n="btn_save">Save & Preview Bill</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SAVED BILLS VIEW ============ -->
+    <section id="view-saved" class="view">
+      <div class="card">
+        <div class="card-head">
+          <div class="step-badge">📄</div>
+          <div>
+            <h2>Saved Demo Bills</h2>
+            <p>Stored safely in your browser for this demo</p>
+          </div>
+        </div>
+        <div id="savedList" class="saved-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ INVOICE PREVIEW MODAL ============ -->
+  <div id="invoiceModal" class="modal">
+    <div class="modal-inner">
+      <div class="modal-bar">
+        <strong>TAX INVOICE — PREVIEW</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-gold btn-sm" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button class="btn btn-wa btn-sm" onclick="shareWhatsApp()">💬 Send on WhatsApp</button>
+          <button class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="closeModal()">✕ Close</button>
+        </div>
+      </div>
+      <div id="invoicePrintArea" class="inv-sheet"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const FABRICS = [
+      { name: 'Raymond Suiting', hsn: '5515', unit: 'Mtr' },
+      { name: 'Reid & Taylor Suiting', hsn: '5515', unit: 'Mtr' },
+      { name: 'Giza Cotton Shirting', hsn: '5407', unit: 'Mtr' },
+      { name: 'Pure Linen', hsn: '5309', unit: 'Mtr' },
+      { name: 'Suit Length (Box)', hsn: '5515', unit: 'Pc' },
+      { name: 'Trouser (PC)', hsn: '5515', unit: 'Pc' },
+      { name: 'Shirt (PC)', hsn: '5407', unit: 'Pc' },
+      { name: 'Gift Combo Pack', hsn: '5407', unit: 'Pc' },
+    ];
+
+    const CITY_STATES = {
+      'delhi': '07 - Delhi', 'new delhi': '07 - Delhi', 'chandni chowk': '07 - Delhi',
+      'noida': '09 - Uttar Pradesh', 'greater noida': '09 - Uttar Pradesh', 'ghaziabad': '09 - Uttar Pradesh', 'lucknow': '09 - Uttar Pradesh', 'kanpur': '09 - Uttar Pradesh', 'agra': '09 - Uttar Pradesh',
+      'gurgaon': '06 - Haryana', 'gurugram': '06 - Haryana', 'faridabad': '06 - Haryana', 'panipat': '06 - Haryana', 'hisar': '06 - Haryana',
+      'jaipur': '08 - Rajasthan', 'jodhpur': '08 - Rajasthan', 'udaipur': '08 - Rajasthan',
+      'ludhiana': '03 - Punjab', 'amritsar': '03 - Punjab', 'jalandhar': '03 - Punjab', 'chandigarh': '04 - Chandigarh',
+      'surat': '24 - Gujarat', 'ahmedabad': '24 - Gujarat', 'mumbai': '27 - Maharashtra', 'pune': '27 - Maharashtra', 'kolkata': '19 - West Bengal', 'hyderabad': '36 - Telangana', 'bengaluru': '29 - Karnataka', 'bangalore': '29 - Karnataka',
+    };
+
+    const STORE_KEY = 'mittal_billing_demo_v1';
+    let opts = { partyType: 'Cash Sale', payMode: 'Cash', gstMode: 'EXCLUDE', saleType: 'LOCAL' };
+    let rows = [];
+    let lang = 'en';
+    let activeBillData = null;
+
+    function loadBills() {
+      try {
+        const d = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (Array.isArray(d)) return d;
+      } catch (e) {}
+      return [{
+        billNo: 'MT/26-27/0001',
+        date: todayStr(),
+        cName: 'Sharma Menswear (Sample)',
+        cPhone: '9811000000',
+        pos: '07 - Delhi',
+        partyType: 'Credit Party',
+        payMode: 'UPI / Online',
+        gstMode: 'EXCLUDE',
+        saleType: 'LOCAL',
+        note: 'Sample demo bill',
+        items: [
+          { pkgs: 3, desc: 'Raymond Suiting', hsn: '5515', details: '20+20+20', qty: 60, unit: 'Mtr', rate: 280 },
+          { pkgs: 2, desc: 'Giza Cotton Shirting', hsn: '5407', details: '15+15', qty: 30, unit: 'Mtr', rate: 190 },
+        ],
+        grand: 23625,
+      }];
+    }
+    let savedBills = loadBills();
+
+    function saveStore() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(savedBills)); } catch (e) {}
+      document.getElementById('savedCount').textContent = savedBills.length;
+    }
+
+    function todayStr() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+
+    function nextBillNo() {
+      const n = savedBills.length + 1;
+      return `MT/26-27/${String(n).padStart(4, '0')}`;
+    }
+
+    /* Quick fabric chips */
+    document.getElementById('quickFabrics').innerHTML = FABRICS.map((f, idx) =>
+      `<button type="button" class="fab-chip" onclick="pickFabric(${idx})">＋ ${f.name}</button>`
+    ).join('');
+
+    function pickFabric(idx) {
+      const f = FABRICS[idx];
+      let target = rows.find(r => !r.desc);
+      if (!target) {
+        addRow();
+        target = rows[rows.length - 1];
+      }
+      target.desc = f.name;
+      target.hsn = f.hsn;
+      target.unit = f.unit;
+      renderRows();
+      setTimeout(() => {
+        const el = document.querySelector(`[data-det="${target.id}"]`);
+        if (el) el.focus();
+      }, 30);
+    }
+
+    function addRow() {
+      rows.push({ id: Date.now() + Math.random(), pkgs: '', desc: '', hsn: '5515', details: '', qty: 0, unit: 'Mtr', rate: '' });
+      renderRows();
+    }
+
+    function removeRow(id) {
+      rows = rows.filter(r => r.id !== id);
+      if (!rows.length) addRow();
+      else { renderRows(); recalc(); }
+    }
+
+    function parseDetails(str) {
+      const parts = String(str || '').split(/[\+\s,\n]+/).map(x => parseFloat(x)).filter(n => !isNaN(n) && n > 0);
+      if (!parts.length) return { qty: 0, pkgs: 0 };
+      const sum = parts.reduce((a, b) => a + b, 0);
+      return { qty: Math.round(sum * 100) / 100, pkgs: parts.length };
+    }
+
+    function renderRows() {
+      const tbody = document.getElementById('itemsBody');
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr>
+          <td style="padding-top:12px;font-weight:700;color:#64748b;">${i + 1}</td>
+          <td><input type="number" value="${r.pkgs}" oninput="updRow(${r.id}, 'pkgs', this.value)" /></td>
+          <td><input type="text" value="${esc(r.desc)}" placeholder="Fabric name" oninput="updRow(${r.id}, 'desc', this.value)" /></td>
+          <td><textarea data-det="${r.id}" rows="1" oninput="updDetails(${r.id}, this.value)">${esc(r.details)}</textarea></td>
+          <td class="qty-badge" id="qty_${r.id}">${r.qty || 0}</td>
+          <td>
+            <select onchange="updRow(${r.id}, 'unit', this.value)">
+              <option value="Mtr" ${r.unit === 'Mtr' ? 'selected' : ''}>Mtr</option>
+              <option value="Pc" ${r.unit === 'Pc' ? 'selected' : ''}>Pc</option>
+            </select>
+          </td>
+          <td><input type="number" step="0.01" value="${r.rate}" oninput="updRow(${r.id}, 'rate', this.value)" /></td>
+          <td class="total-cell" id="tot_${r.id}">₹ 0.00</td>
+          <td style="padding-top:9px;"><button type="button" class="del-btn" onclick="removeRow(${r.id})">×</button></td>
+        </tr>
+      `).join('');
+      recalc();
+    }
+
+    function updRow(id, key, val) {
+      const r = rows.find(x => x.id === id);
+      if (!r) return;
+      r[key] = val;
+      recalc();
+    }
+
+    function updDetails(id, val) {
+      const r = rows.find(x => x.id === id);
+      if (!r) return;
+      r.details = val;
+      const p = parseDetails(val);
+      r.qty = p.qty;
+      if (p.pkgs > 0) r.pkgs = p.pkgs;
+      const qEl = document.getElementById('qty_' + id);
+      if (qEl) qEl.textContent = r.qty;
+      const rowIdx = rows.findIndex(x => x.id === id);
+      const pkgsInput = document.querySelectorAll('#itemsBody tr')[rowIdx]?.querySelector('td:nth-child(2) input');
+      if (pkgsInput && p.pkgs > 0) pkgsInput.value = p.pkgs;
+      recalc();
+    }
+
+    function setOpt(group, btn) {
+      opts[group] = btn.dataset.val;
+      btn.parentElement.querySelectorAll('.chip').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('splitCashWrap').style.display = opts.payMode === 'Split' ? 'block' : 'none';
+      if (group === 'partyType' && opts.partyType === 'Cash Sale' && !document.getElementById('cName').value.trim()) {
+        document.getElementById('cName').value = 'Cash Sale';
+      }
+      recalc();
+    }
+
+    function autoDetectState() {
+      const el = document.getElementById('pos');
+      const v = (el.value || '').trim().toLowerCase();
+      for (const [city, stateLabel] of Object.entries(CITY_STATES)) {
+        if (v === city || v.includes(city)) {
+          el.value = stateLabel;
+          const isInter = !stateLabel.startsWith('07');
+          const targetBtn = document.querySelector(`#saleTypeRow .chip[data-val="${isInter ? 'INTER' : 'LOCAL'}"]`);
+          if (targetBtn) setOpt('saleType', targetBtn);
+          showToast(`State auto-set: ${stateLabel} (${isInter ? 'IGST' : 'CGST/SGST'})`);
+          return;
+        }
+      }
+    }
+
+    function calcSummary(itemList, gstMode, saleType) {
+      let taxable = 0;
+      const GST_RATE = 0.05;
+      const computed = itemList.map(r => {
+        const qty = Number(r.qty) || 0;
+        const rate = Number(r.rate) || 0;
+        const gross = qty * rate;
+        const base = gstMode === 'INCLUDE' ? (gross / (1 + GST_RATE)) : gross;
+        const tax = base * GST_RATE;
+        taxable += base;
+        return { ...r, qty, rate, taxable: base, lineTotal: base + tax };
+      });
+      const totalTax = taxable * GST_RATE;
+      const exactGrand = taxable + totalTax;
+      const grand = Math.round(exactGrand);
+      const roundOff = grand - exactGrand;
+      return {
+        items: computed,
+        taxable,
+        cgst: saleType === 'LOCAL' ? totalTax / 2 : 0,
+        sgst: saleType === 'LOCAL' ? totalTax / 2 : 0,
+        igst: saleType === 'INTER' ? totalTax : 0,
+        roundOff,
+        grand,
+      };
+    }
+
+    function recalc() {
+      const s = calcSummary(rows, opts.gstMode, opts.saleType);
+      s.items.forEach(it => {
+        const el = document.getElementById('tot_' + it.id);
+        if (el) el.textContent = '₹ ' + it.lineTotal.toFixed(2);
+      });
+      document.getElementById('tTaxable').textContent = '₹ ' + s.taxable.toFixed(2);
+      document.getElementById('tCgst').textContent = '₹ ' + s.cgst.toFixed(2);
+      document.getElementById('tSgst').textContent = '₹ ' + s.sgst.toFixed(2);
+      document.getElementById('tIgst').textContent = '₹ ' + s.igst.toFixed(2);
+      document.getElementById('tRound').textContent = '₹ ' + (s.roundOff >= 0 ? '' : '-') + Math.abs(s.roundOff).toFixed(2);
+      document.getElementById('tGrand').textContent = '₹ ' + s.grand.toLocaleString('en-IN') + '.00';
+
+      document.getElementById('cgstRow').style.display = opts.saleType === 'LOCAL' ? 'flex' : 'none';
+      document.getElementById('sgstRow').style.display = opts.saleType === 'LOCAL' ? 'flex' : 'none';
+      document.getElementById('igstRow').style.display = opts.saleType === 'INTER' ? 'flex' : 'none';
+
+      const splitEl = document.getElementById('splitSummary');
+      if (opts.payMode === 'Split' && s.grand > 0) {
+        const cash = Math.min(s.grand, Math.max(0, Number(document.getElementById('splitCash').value) || 0));
+        const online = s.grand - cash;
+        splitEl.style.display = 'flex';
+        splitEl.innerHTML = `<span>Cash: ₹${cash.toLocaleString('en-IN')}</span><span>Online: ₹${online.toLocaleString('en-IN')}</span>`;
+      } else {
+        splitEl.style.display = 'none';
+      }
+
+      document.getElementById('amountWords').textContent = 'INR ' + numberToWords(s.grand) + ' Only';
+    }
+
+    function collectBill() {
+      const valid = rows.filter(r => r.desc.trim() && Number(r.qty) > 0);
+      if (!valid.length) {
+        showToast('⚠️ Add at least 1 fabric with Metre Details!');
+        return null;
+      }
+      const cName = document.getElementById('cName').value.trim() || 'Cash Sale';
+      const s = calcSummary(valid, opts.gstMode, opts.saleType);
+      return {
+        billNo: document.getElementById('billNo').value,
+        date: document.getElementById('billDate').value || todayStr(),
+        cName,
+        cPhone: document.getElementById('cPhone').value.trim(),
+        pos: document.getElementById('pos').value.trim() || '07 - Delhi',
+        partyType: opts.partyType,
+        payMode: opts.payMode,
+        splitCash: opts.payMode === 'Split' ? Number(document.getElementById('splitCash').value) || 0 : 0,
+        gstMode: opts.gstMode,
+        saleType: opts.saleType,
+        note: document.getElementById('billNote').value.trim(),
+        items: valid.map(v => ({ ...v })),
+        grand: s.grand,
+      };
+    }
+
+    function previewCurrent() {
+      const b = collectBill();
+      if (!b) return;
+      openInvoice(b);
+    }
+
+    function saveAndPreview() {
+      const b = collectBill();
+      if (!b) return;
+      savedBills.unshift(b);
+      saveStore();
+      document.getElementById('billNo').value = nextBillNo();
+      showToast('✅ Demo bill saved!');
+      openInvoice(b);
+    }
+
+    function openInvoice(b) {
+      activeBillData = b;
+      const s = calcSummary(b.items, b.gstMode, b.saleType);
+      const area = document.getElementById('invoicePrintArea');
+      area.innerHTML = `
+        <div class="inv-box">
+          <div style="text-align:center;font-weight:800;font-size:12px;letter-spacing:0.14em;padding:6px;background:#0f3d2e;color:#e7c878;">
+            TAX INVOICE (DEMO PREVIEW)
+          </div>
+          <div class="inv-top">
+            <div class="inv-seller">
+              <h2>Mittal Textiles</h2>
+              <p>
+                4855, 1st Floor, Ram Bazar, Cloth Market,<br/>
+                Fatehpuri, Chandni Chowk, Delhi-110006<br/>
+                Ph: 9821152797, 8700767322 · 011-42705009<br/>
+                <strong>GSTIN:</strong> 07XXXXXX0000X1Z5 (Demo)
+              </p>
+            </div>
+            <div class="inv-meta">
+              <div><strong>Bill No:</strong> ${esc(b.billNo)}</div>
+              <div><strong>Date:</strong> ${esc(b.date)}</div>
+              <div><strong>Payment:</strong> ${esc(b.payMode)}</div>
+              <div><strong>Supply:</strong> ${b.saleType === 'INTER' ? 'Interstate (IGST)' : 'Local (Delhi)'}</div>
+            </div>
+          </div>
+          <div class="inv-buyer">
+            <strong>Buyer:</strong> ${esc(b.cName)} ${b.cPhone ? ` · Mob: ${esc(b.cPhone)}` : ''}<br/>
+            <strong>Place of Supply:</strong> ${esc(b.pos)}
+          </div>
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Pkgs</th><th>Description</th><th>Metre Details</th><th>HSN</th><th>Qty</th><th>Rate</th><th style="text-align:right;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${s.items.map((it, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${it.pkgs || '-'}</td>
+                  <td><strong>${esc(it.desc)}</strong></td>
+                  <td>${esc(it.details || '-')}</td>
+                  <td>${it.hsn || '5515'}</td>
+                  <td>${it.qty} ${it.unit}</td>
+                  <td>₹${Number(it.rate).toFixed(2)}</td>
+                  <td style="text-align:right;font-weight:700;">₹${it.taxable.toFixed(2)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <div class="inv-foot">
+            <div class="inv-words">
+              <strong>Amount in Words:</strong><br/>INR ${numberToWords(s.grand)} Only
+              ${b.note ? `<div style="margin-top:8px;"><strong>Note:</strong> ${esc(b.note)}</div>` : ''}
+            </div>
+            <div class="inv-tots">
+              <div><span>Taxable Amount</span><span>₹ ${s.taxable.toFixed(2)}</span></div>
+              ${b.saleType === 'LOCAL'
+                ? `<div><span>CGST (2.5%)</span><span>₹ ${s.cgst.toFixed(2)}</span></div><div><span>SGST (2.5%)</span><span>₹ ${s.sgst.toFixed(2)}</span></div>`
+                : `<div><span>IGST (5%)</span><span>₹ ${s.igst.toFixed(2)}</span></div>`}
+              <div><span>Round Off</span><span>₹ ${s.roundOff.toFixed(2)}</span></div>
+              <div class="gt"><span>Grand Total</span><span>₹ ${s.grand.toLocaleString('en-IN')}.00</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right;font-size:11px;color:#475569;margin-top:10px;">
+          Authorised Signatory — <strong>Mittal Textiles</strong>
+        </div>
+      `;
+      document.getElementById('invoiceModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('invoiceModal').classList.remove('show');
+    }
+
+    function shareWhatsApp() {
+      if (!activeBillData) return;
+      const b = activeBillData;
+      const msg = `*Mittal Textiles — Tax Invoice (Demo)*\nBill No: ${b.billNo}\nDate: ${b.date}\nParty: ${b.cName}\nPayment: ${b.payMode}\n*Grand Total: ₹ ${b.grand.toLocaleString('en-IN')}.00*\n\n4855, Ram Bazar, Chandni Chowk, Delhi-110006`;
+      const phone = (b.cPhone || '').replace(/\D/g, '');
+      const url = phone.length >= 10
+        ? `https://wa.me/91${phone.slice(-10)}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    function clearBill() {
+      document.getElementById('cName').value = '';
+      document.getElementById('cPhone').value = '';
+      document.getElementById('pos').value = '07 - Delhi';
+      document.getElementById('billNote').value = '';
+      document.getElementById('splitCash').value = '';
+      rows = [];
+      addRow();
+      showToast('Bill cleared');
+    }
+
+    function switchTab(t) {
+      document.getElementById('tabNew').classList.toggle('active', t === 'new');
+      document.getElementById('tabSaved').classList.toggle('active', t === 'saved');
+      document.getElementById('view-new').classList.toggle('active', t === 'new');
+      document.getElementById('view-saved').classList.toggle('active', t === 'saved');
+      if (t === 'saved') renderSaved();
+    }
+
+    function renderSaved() {
+      const wrap = document.getElementById('savedList');
+      if (!savedBills.length) {
+        wrap.innerHTML = `<p style="color:#64748b;font-size:13px;">No bills saved yet.</p>`;
+        return;
+      }
+      wrap.innerHTML = savedBills.map((b, i) => `
+        <div class="saved-row">
+          <div>
+            <strong>${esc(b.billNo)} — ${esc(b.cName)}</strong>
+            <small>${esc(b.date)} · ${esc(b.payMode)} · ${b.items.length} item(s) · ₹ ${Number(b.grand).toLocaleString('en-IN')}.00</small>
+          </div>
+          <div style="display:flex;gap:7px;">
+            <button class="btn btn-gold btn-sm" onclick="openInvoice(savedBills[${i}])">👁 View</button>
+            <button class="btn btn-ghost btn-sm" onclick="delSaved(${i})">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function delSaved(i) {
+      savedBills.splice(i, 1);
+      saveStore();
+      renderSaved();
+    }
+
+    const HI = {
+      tab_new: '＋ नया बिल', tab_saved: 'सेव बिल',
+      s1_t: 'बिल टाइप और पेमेंट', s1_d: 'सिर्फ टैप करें — टाइपिंग की ज़रूरत नहीं',
+      lbl_party: 'पार्टी टाइप', lbl_pay: 'पेमेंट मोड', lbl_gst: 'GST ऑप्शन', lbl_sale: 'सेल टाइप',
+      s2_t: 'ग्राहक और बिल जानकारी', s2_d: 'शहर लिखें (जैसे Noida) — राज्य कोड अपने आप बदलेगा',
+      lbl_cname: 'ग्राहक / पार्टी का नाम *', lbl_phone: 'मोबाइल / WhatsApp', lbl_billno: 'बिल नंबर',
+      lbl_pos: 'राज्य / जगह', lbl_date: 'तारीख',
+      s3_t: 'कपड़ा चुनें और मीटर डालें', s3_d: 'उदाहरण: 20+20+20 लिखें → Qty 60 Mtr, Pkgs 3 अपने आप हो जाएगा!',
+      s4_t: 'टोटल चेक करें और बिल देखें', s4_d: 'बिल सेव करें, PDF प्रिंट करें या WhatsApp पर भेजें',
+      lbl_note: 'बिल पर नोट (वैकल्पिक)', btn_clear: 'साफ करें', btn_view: 'बिल देखें', btn_save: 'सेव और बिल देखें',
+    };
+    const EN = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.dataset.i18n] = el.textContent; });
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'hi' : 'en';
+      document.getElementById('langToggle').textContent = lang === 'en' ? 'हिंदी' : 'EN';
+      const dict = lang === 'hi' ? HI : EN;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+      });
+    }
+
+    function numberToWords(num) {
+      num = Math.round(Number(num) || 0);
+      if (num === 0) return 'Zero';
+      const a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+      const b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+      const two = n => n < 20 ? a[n] : b[Math.floor(n/10)] + (n%10 ? ' ' + a[n%10] : '');
+      const three = n => n >= 100 ? a[Math.floor(n/100)] + ' Hundred' + (n%100 ? ' ' + two(n%100) : '') : two(n);
+      let s = '';
+      if (num >= 10000000) { s += three(Math.floor(num/10000000)) + ' Crore '; num %= 10000000; }
+      if (num >= 100000) { s += three(Math.floor(num/100000)) + ' Lakh '; num %= 100000; }
+      if (num >= 1000) { s += three(Math.floor(num/1000)) + ' Thousand '; num %= 1000; }
+      if (num > 0) s += three(num);
+      return s.trim();
+    }
+
+    let tt = null;
+    function showToast(m) {
+      const el = document.getElementById('toast');
+      el.textContent = m;
+      el.classList.add('show');
+      clearTimeout(tt);
+      tt = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    /* Init */
+    document.getElementById('billDate').value = todayStr();
+    document.getElementById('billNo').value = nextBillNo();
+    saveStore();
+    addRow();
+  </script>
+</body>
+</html>
